@@ -30,7 +30,7 @@ try{
  pwk=pbkdf2Sync(password,A.subarray(0,16),600000,32,'sha256');
  try{ck=decrypt(pwk,A.subarray(16,28),A.subarray(28))}catch{fail('Admin password or encrypted key is incorrect.')}
  if(ck.length!==32)fail('Invalid content key.');
- const D=fs.readFileSync('docs/index.html','utf8').match(/const D="([A-Za-z0-9+/=]+)", VERSION=/)?.[1];
+ const D=fs.readFileSync('index.html','utf8').match(/const D="([A-Za-z0-9+/=]+)", VERSION=/)?.[1];
  if(!D)fail('Encrypted application not found.');
  const payload=Buffer.from(D,'base64');
  try{const check=decrypt(ck,payload.subarray(0,12),payload.subarray(12));check.fill(0)}catch{fail('Encrypted application and admin key do not match.')}
