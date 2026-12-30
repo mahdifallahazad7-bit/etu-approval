@@ -8,3 +8,4 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||!files.includes(u.href))return;
  e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(u.href)||await fetch(e.request)})());
 });
+// update 1798619508
